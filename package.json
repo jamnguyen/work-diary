@@ -9,18 +9,29 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@reduxjs/toolkit": "^2.10.1",
+    "@tamagui/animations-react-native": "^1.138.0",
+    "@tamagui/config": "^1.138.0",
+    "@tamagui/core": "^1.138.0",
+    "@tamagui/shorthands": "^1.138.0",
+    "@tamagui/themes": "^1.138.0",
+    "@types/recharts": "^1.8.29",
     "next": "16.0.3",
     "react": "19.2.0",
-    "react-dom": "19.2.0"
+    "react-dom": "19.2.0",
+    "react-native-svg": "^15.15.0",
+    "react-native-web": "^0.21.2",
+    "react-redux": "^9.2.0",
+    "recharts": "^3.4.1",
+    "redux-persist": "^6.0.0",
+    "tamagui": "^1.138.0"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.0.3",
-    "tailwindcss": "^4",
     "typescript": "^5"
   }
 }

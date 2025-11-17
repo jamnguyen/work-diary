@@ -1,65 +1,178 @@
-import Image from "next/image";
+'use client'
+
+import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import { startSession, endSession } from '@/store/sessionSlice'
+import { YStack, XStack, Button, Card, H1, H3, Text, Separator, Avatar } from 'tamagui'
+import { useRouter } from 'next/navigation'
+import { useEffect, useState } from 'react'
 
 export default function Home() {
+  const dispatch = useAppDispatch()
+  const router = useRouter()
+  const currentSession = useAppSelector((state) => state.sessions.currentSession)
+  const name = useAppSelector((state) => state.settings.name)
+  const avatar = useAppSelector((state) => state.settings.avatar)
+  const [elapsedTime, setElapsedTime] = useState('')
+
+  useEffect(() => {
+    if (currentSession) {
+      const interval = setInterval(() => {
+        const elapsed = Date.now() - currentSession.startTime
+        const hours = Math.floor(elapsed / 3600000)
+        const minutes = Math.floor((elapsed % 3600000) / 60000)
+        const seconds = Math.floor((elapsed % 60000) / 1000)
+        setElapsedTime(
+          `${hours.toString().padStart(2, '0')}:${minutes
+            .toString()
+            .padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`
+        )
+      }, 1000)
+      return () => clearInterval(interval)
+    }
+  }, [currentSession])
+
+  const handleStartSession = () => {
+    dispatch(startSession())
+  }
+
+  const handleEndSession = () => {
+    dispatch(endSession())
+    setElapsedTime('')
+  }
+
+  const formatTime = (timestamp: number) => {
+    return new Date(timestamp).toLocaleTimeString('en-US', {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+    })
+  }
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <YStack
+      flex={1}
+      backgroundColor="$background"
+      padding="$4"
+      space="$4"
+      alignItems="center"
+      minHeight="100vh"
+    >
+      <YStack maxWidth={600} width="100%" space="$4" marginTop="$8">
+        {/* Header with Avatar and Settings */}
+        <XStack justifyContent="space-between" alignItems="center">
+          <XStack space="$3" alignItems="center" flex={1}>
+            <Avatar circular size="$5">
+              {avatar ? (
+                <Avatar.Image src={avatar} />
+              ) : (
+                <Avatar.Fallback backgroundColor="$blue5">
+                  <Text fontSize="$5" color="$blue11">
+                    {name ? name.charAt(0).toUpperCase() : '?'}
+                  </Text>
+                </Avatar.Fallback>
+              )}
+            </Avatar>
+            <YStack>
+              <H1 color="$color">Work Logger</H1>
+              {name && (
+                <Text fontSize="$3" color="$gray11">
+                  {name}
+                </Text>
+              )}
+            </YStack>
+          </XStack>
+          <Button
+            size="$3"
+            theme="gray"
+            circular
+            onPress={() => router.push('/settings')}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            ⚙️
+          </Button>
+        </XStack>
+
+        <Card
+          elevate
+          padding="$6"
+          backgroundColor="$background"
+          borderWidth={1}
+          borderColor="$borderColor"
+        >
+          <YStack space="$4">
+            <H3 textAlign="center">Session Tracker</H3>
+            <Separator />
+
+            {currentSession ? (
+              <YStack space="$4" alignItems="center">
+                <YStack space="$2" alignItems="center">
+                  <Text fontSize="$3" color="$color">
+                    Session Started
+                  </Text>
+                  <Text fontSize="$6" fontWeight="bold" color="$green10">
+                    {formatTime(currentSession.startTime)}
+                  </Text>
+                </YStack>
+
+                <YStack space="$2" alignItems="center">
+                  <Text fontSize="$3" color="$color">
+                    Elapsed Time
+                  </Text>
+                  <Text fontSize="$8" fontWeight="bold" color="$blue10">
+                    {elapsedTime}
+                  </Text>
+                </YStack>
+
+                <Button
+                  size="$6"
+                  theme="red"
+                  onPress={handleEndSession}
+                  width="100%"
+                  marginTop="$4"
+                >
+                  End Session
+                </Button>
+              </YStack>
+            ) : (
+              <YStack space="$4" alignItems="center">
+                <Text fontSize="$5" textAlign="center" color="$gray10">
+                  No active session
+                </Text>
+                <Text fontSize="$3" textAlign="center" color="$gray9">
+                  Start a new work session to begin tracking your time
+                </Text>
+                <Button
+                  size="$6"
+                  theme="green"
+                  onPress={handleStartSession}
+                  width="100%"
+                  marginTop="$4"
+                >
+                  Start Session
+                </Button>
+              </YStack>
+            )}
+          </YStack>
+        </Card>
+
+        <XStack space="$3" justifyContent="center">
+          <Button
+            size="$4"
+            theme="blue"
+            onPress={() => router.push('/statistics')}
+            flex={1}
           >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+            📊 Statistics
+          </Button>
+          <Button
+            size="$4"
+            theme="gray"
+            onPress={() => router.push('/settings')}
+            flex={1}
+          >
+            ⚙️ Settings
+          </Button>
+        </XStack>
+      </YStack>
+    </YStack>
+  )
 }

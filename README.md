@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Work Logger
+
+A self-hosted work session tracking application built with Next.js 16, Tamagui, and Redux.
+
+## Features
+
+- **Session Tracking**: Start and stop work sessions with real-time elapsed time display
+- **Multiple Sessions**: Track multiple work sessions throughout the day
+- **Statistics Dashboard**: View comprehensive statistics including:
+  - Total work time today
+  - Number of sessions
+  - Average session duration
+  - Last 7 days overview
+  - Hourly distribution chart
+- **Local Storage**: All data persists locally using Redux Persist
+- **Modern UI**: Beautiful, responsive interface built with Tamagui
+
+## Tech Stack
+
+- **Next.js 16**: Latest version with App Router
+- **Tamagui**: Universal UI components
+- **Redux Toolkit**: State management
+- **Redux Persist**: Local data persistence
+- **Recharts**: Data visualization
+- **TypeScript**: Type-safe development
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
 
 ```bash
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Usage
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Starting a Session
 
-## Learn More
+1. Open the app
+2. Click "Start Session" button
+3. The timer will begin tracking your work time
 
-To learn more about Next.js, take a look at the following resources:
+### Ending a Session
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Return to the app while a session is active
+2. Click "End Session" button
+3. The session will be saved with start and end times
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Viewing Statistics
 
-## Deploy on Vercel
+1. Click "View Statistics" button from the home page
+2. See your work metrics, charts, and session history
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+work-diary/
+├── app/
+│   ├── page.tsx              # Home page with session tracker
+│   ├── statistics/
+│   │   └── page.tsx          # Statistics dashboard
+│   ├── layout.tsx            # Root layout
+│   ├── providers.tsx         # Redux and Tamagui providers
+│   └── globals.css           # Global styles
+├── store/
+│   ├── store.ts              # Redux store configuration
+│   ├── sessionSlice.ts       # Session state management
+│   └── hooks.ts              # Typed Redux hooks
+└── tamagui.config.ts         # Tamagui configuration
+```
+
+## Future Enhancements
+
+The app is designed with future API integration in mind:
+
+- Add server-side data storage
+- User authentication
+- Multi-device sync
+- Session categories/tags
+- Export data functionality
+- Weekly/monthly reports
+
+## Data Storage
+
+All session data is stored locally in your browser's local storage using Redux Persist. No data is sent to external servers.
+
+## License
+
+MIT
